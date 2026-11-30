@@ -53,7 +53,7 @@ Binaries land in `target/release/`. `.mcp.json` registers them for Claude Code.
 - Lint: `cargo clippy --workspace -- -D warnings`
 - Test: `cargo test --workspace`
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) for design notes.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for design notes.
 
 ## License
 

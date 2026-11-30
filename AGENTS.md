@@ -9,7 +9,7 @@ This repo houses Rust MCP servers and shared crates. The autonomous Binks Agent 
 
 ## Conventions
 
-- Branches: `feat/`, `fix/`, `chore/`, `refactor/`; never commit to `master` directly. Push the branch and open a PR.
+- Branches: `feat/` (new features), `fix/` (bug fixes), `chore/` (maintenance, docs, dependencies), `refactor/` (restructuring with no behavior change); never commit to `master` directly. Push the branch and open a PR.
 - Conventional commits: `type(scope): description`.
 - Build and lint one MCP with `cargo build -p <crate-name>` and `cargo clippy -p <crate-name>`; verify the workspace with `cargo build --workspace` and `cargo clippy --workspace -- -D warnings`.
 
