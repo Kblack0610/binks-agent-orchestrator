@@ -65,9 +65,8 @@ pub fn read_log(
     log_path: Option<&str>,
 ) -> Result<ReadLogResponse, McpError> {
     let path = resolve_log_path(log_path)?;
-    let content = std::fs::read_to_string(&path).map_err(|e| {
-        McpError::internal_error(format!("Failed to read log file: {}", e), None)
-    })?;
+    let content = std::fs::read_to_string(&path)
+        .map_err(|e| McpError::internal_error(format!("Failed to read log file: {}", e), None))?;
 
     let all_lines: Vec<&str> = content.lines().collect();
     let total_lines = all_lines.len();
@@ -108,9 +107,8 @@ pub fn read_log(
 /// Parse the log for compile errors and exceptions.
 pub fn log_errors(log_path: Option<&str>) -> Result<LogErrorsResponse, McpError> {
     let path = resolve_log_path(log_path)?;
-    let content = std::fs::read_to_string(&path).map_err(|e| {
-        McpError::internal_error(format!("Failed to read log file: {}", e), None)
-    })?;
+    let content = std::fs::read_to_string(&path)
+        .map_err(|e| McpError::internal_error(format!("Failed to read log file: {}", e), None))?;
 
     let compile_errors = log_parser::extract_compile_errors(&content);
     let exceptions = log_parser::extract_exceptions(&content);
@@ -134,9 +132,8 @@ pub fn log_tail(
 ) -> Result<(LogTailResponse, u64), McpError> {
     let path = resolve_log_path(log_path)?;
 
-    let mut file = std::fs::File::open(&path).map_err(|e| {
-        McpError::internal_error(format!("Failed to open log file: {}", e), None)
-    })?;
+    let mut file = std::fs::File::open(&path)
+        .map_err(|e| McpError::internal_error(format!("Failed to open log file: {}", e), None))?;
 
     let metadata = file.metadata().map_err(|e| {
         McpError::internal_error(format!("Failed to read file metadata: {}", e), None)
@@ -221,9 +218,8 @@ mod tests {
 
     #[test]
     fn test_read_log_filter_level() {
-        let log = write_temp_log(
-            "Info line\nAssets/Foo.cs(1,1): error CS0001: bad\nWarning message\n",
-        );
+        let log =
+            write_temp_log("Info line\nAssets/Foo.cs(1,1): error CS0001: bad\nWarning message\n");
         let path = log.path().to_str().unwrap();
         let resp = read_log(100, Some("error"), None, Some(path)).unwrap();
         assert_eq!(resp.returned, 1);
@@ -266,7 +262,7 @@ mod tests {
         assert!(offset > 0);
 
         // Append more
-        write!(f, "line3\n").unwrap();
+        writeln!(f, "line3").unwrap();
         f.flush().unwrap();
 
         // Tail should only get new line
@@ -278,7 +274,7 @@ mod tests {
     #[test]
     fn test_log_tail_rotation() {
         let mut f = NamedTempFile::new().unwrap();
-        write!(f, "old content that is long\n").unwrap();
+        writeln!(f, "old content that is long").unwrap();
         f.flush().unwrap();
         let path = f.path().to_str().unwrap().to_string();
 
@@ -287,7 +283,7 @@ mod tests {
         // Simulate rotation: truncate and write less content
         f.as_file().set_len(0).unwrap();
         f.seek(SeekFrom::Start(0)).unwrap();
-        write!(f, "new\n").unwrap();
+        writeln!(f, "new").unwrap();
         f.flush().unwrap();
 
         // Should detect rotation and read from beginning

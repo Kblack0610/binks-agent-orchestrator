@@ -39,6 +39,8 @@ pub struct LogTailParams {
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 pub struct ProjectInfoParams {
     /// Path to the Unity project directory (otherwise auto-detected from CWD)
-    #[schemars(description = "Path to the Unity project directory (otherwise auto-detected from CWD)")]
+    #[schemars(
+        description = "Path to the Unity project directory (otherwise auto-detected from CWD)"
+    )]
     pub project_path: Option<String>,
 }

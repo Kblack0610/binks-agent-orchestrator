@@ -147,7 +147,6 @@ impl KnowledgeConfig {
             .iter()
             .find(|s| s.name == name && s.writable && s.enabled)
     }
-
 }
 
 /// Expand `~` at the start of a path to the user's home directory

@@ -3,7 +3,6 @@
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-
 fn default_limit() -> u32 {
     10
 }
@@ -124,4 +123,3 @@ pub struct UpdateVersionParams {
     #[schemars(description = "Task text substrings to mark as unchecked")]
     pub uncheck_tasks: Option<Vec<String>>,
 }
-
