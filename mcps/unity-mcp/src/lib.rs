@@ -9,5 +9,5 @@ pub mod log_parser;
 pub mod params;
 pub mod server;
 
-pub use server::UnityMcpServer;
 pub use mcp_common::{EmbeddableError, EmbeddableMcp, EmbeddableResult};
+pub use server::UnityMcpServer;

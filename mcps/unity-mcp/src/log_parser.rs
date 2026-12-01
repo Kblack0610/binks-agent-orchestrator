@@ -64,9 +64,8 @@ static COMPILE_WARNING_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^(Assets/[^\(]+)\((\d+),(\d+)\):\s*(warning\s+\w+):\s*(.+)$").unwrap()
 });
 
-static EXCEPTION_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(\w+(?:\.\w+)*Exception):\s*(.+)$").unwrap()
-});
+static EXCEPTION_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(\w+(?:\.\w+)*Exception):\s*(.+)$").unwrap());
 
 /// Classify a log line into a severity level.
 pub fn classify_line(line: &str) -> LogLevel {
@@ -271,7 +270,9 @@ Another info line";
     #[test]
     fn test_timestamped_error() {
         assert_eq!(
-            classify_line("[14:30:22.123][1] Assets/Scripts/Foo.cs(42,10): error CS1002: ; expected"),
+            classify_line(
+                "[14:30:22.123][1] Assets/Scripts/Foo.cs(42,10): error CS1002: ; expected"
+            ),
             LogLevel::Error
         );
     }

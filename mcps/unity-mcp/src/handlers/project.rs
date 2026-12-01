@@ -16,7 +16,9 @@ pub struct ProjectInfoResponse {
 
 /// Read Unity version from ProjectSettings/ProjectVersion.txt
 fn read_unity_version(project_path: &Path) -> Option<String> {
-    let version_file = project_path.join("ProjectSettings").join("ProjectVersion.txt");
+    let version_file = project_path
+        .join("ProjectSettings")
+        .join("ProjectVersion.txt");
     let content = std::fs::read_to_string(version_file).ok()?;
 
     // Format: m_EditorVersion: 2022.3.10f1
@@ -44,11 +46,7 @@ fn read_packages(project_path: &Path) -> HashMap<String, serde_json::Value> {
     parsed
         .get("dependencies")
         .and_then(|d| d.as_object())
-        .map(|obj| {
-            obj.iter()
-                .map(|(k, v)| (k.clone(), v.clone()))
-                .collect()
-        })
+        .map(|obj| obj.iter().map(|(k, v)| (k.clone(), v.clone())).collect())
         .unwrap_or_default()
 }
 
@@ -96,7 +94,9 @@ mod tests {
         fs::create_dir_all(tmp.path().join("Packages")).unwrap();
 
         fs::write(
-            tmp.path().join("ProjectSettings").join("ProjectVersion.txt"),
+            tmp.path()
+                .join("ProjectSettings")
+                .join("ProjectVersion.txt"),
             "m_EditorVersion: 2022.3.10f1\nm_EditorVersionWithRevision: 2022.3.10f1 (abc123)\n",
         )
         .unwrap();

@@ -34,8 +34,7 @@ pub fn encode_layout_vector(img: &DynamicImage) -> [f32; 64] {
             for (dy, cell_row) in cell.iter_mut().enumerate() {
                 for (dx, pixel) in cell_row.iter_mut().enumerate() {
                     *pixel =
-                        resized.get_pixel((x1 + dx) as u32, (y1 + dy) as u32).0[0] as f32
-                            / 255.0;
+                        resized.get_pixel((x1 + dx) as u32, (y1 + dy) as u32).0[0] as f32 / 255.0;
                 }
             }
 

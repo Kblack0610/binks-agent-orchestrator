@@ -137,9 +137,7 @@ impl EmbeddableMcp for UnityMcpServer {
             }
             "unity_log_tail" => {
                 let p: LogTailParams = serde_json::from_value(params)?;
-                self.unity_log_tail(Parameters(p))
-                    .await
-                    .map_err(Into::into)
+                self.unity_log_tail(Parameters(p)).await.map_err(Into::into)
             }
             "unity_project_info" => {
                 let p: ProjectInfoParams = serde_json::from_value(params)?;
@@ -178,9 +176,7 @@ mod tests {
     #[tokio::test]
     async fn test_unknown_tool() {
         let server = UnityMcpServer::new();
-        let result = server
-            .call_tool("nonexistent", serde_json::json!({}))
-            .await;
+        let result = server.call_tool("nonexistent", serde_json::json!({})).await;
         assert!(matches!(result, Err(EmbeddableError::ToolNotFound(_))));
     }
 }
