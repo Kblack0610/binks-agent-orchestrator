@@ -109,7 +109,6 @@ impl KnowledgeMcpServer {
     ) -> Result<CallToolResult, McpError> {
         handlers::update_version(&self.store, &self.config, params).await
     }
-
 }
 
 #[tool_handler]

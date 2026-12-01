@@ -16,13 +16,9 @@ use crate::types::{KnowledgeError, ProjectSummary};
 
 /// Get the base path for project notes from the writable "project-notes" source.
 pub fn project_notes_base(config: &KnowledgeConfig) -> Result<PathBuf, KnowledgeError> {
-    let source = config
-        .get_writable_source("project-notes")
-        .ok_or_else(|| {
-            KnowledgeError::Config(
-                "No writable source named 'project-notes' found in config".into(),
-            )
-        })?;
+    let source = config.get_writable_source("project-notes").ok_or_else(|| {
+        KnowledgeError::Config("No writable source named 'project-notes' found in config".into())
+    })?;
     let base = PathBuf::from(&source.base_path);
     if !base.exists() {
         return Err(KnowledgeError::NotFound(format!(
@@ -73,12 +69,16 @@ pub fn parse_summary(content: &str, project_name: &str) -> ProjectSummary {
         .map(|s| s.trim().to_string())
         .unwrap_or_else(|| "unknown".to_string());
 
-    let active_version = sections
-        .get("Active Version")
-        .and_then(|s| parse_version_link(s).or_else(|| {
+    let active_version = sections.get("Active Version").and_then(|s| {
+        parse_version_link(s).or_else(|| {
             let t = s.trim();
-            if t.is_empty() { None } else { Some(t.to_string()) }
-        }));
+            if t.is_empty() {
+                None
+            } else {
+                Some(t.to_string())
+            }
+        })
+    });
 
     let repo = sections
         .get("Repo")

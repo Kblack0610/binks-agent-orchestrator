@@ -114,8 +114,8 @@ pub async fn list_projects(
     config: &KnowledgeConfig,
     params: ListProjectsParams,
 ) -> Result<CallToolResult, McpError> {
-    let base = project_notes::project_notes_base(config)
-        .map_err(|e| internal_error(e.to_string()))?;
+    let base =
+        project_notes::project_notes_base(config).map_err(|e| internal_error(e.to_string()))?;
 
     let mut projects = Vec::new();
 
@@ -178,10 +178,7 @@ pub async fn list_projects(
     json_success(&ProjectListResponse { projects })
 }
 
-async fn read_project_entry(
-    dir: &std::path::Path,
-    dir_name: &str,
-) -> Option<ProjectListEntry> {
+async fn read_project_entry(dir: &std::path::Path, dir_name: &str) -> Option<ProjectListEntry> {
     let summary_path = dir.join("summary.md");
     let content = tokio::fs::read_to_string(&summary_path).await.ok()?;
     let summary = project_notes::parse_summary(&content, dir_name);
@@ -273,17 +270,16 @@ pub async fn update_version(
 
     let mut tasks_added = 0;
     let mut tasks_toggled = 0;
-    let created;
+    let created = params.create;
 
-    if params.create {
+    if created {
         if version_path.exists() {
             return Err(internal_error(format!(
                 "Version file already exists: {version_filename}"
             )));
         }
 
-        let content =
-            project_notes::create_version_content(v, params.description.as_deref());
+        let content = project_notes::create_version_content(v, params.description.as_deref());
         tokio::fs::write(&version_path, &content)
             .await
             .map_err(|e| internal_error(format!("Failed to create version file: {e}")))?;
@@ -292,12 +288,9 @@ pub async fn update_version(
         let summary_path = project_dir.join("summary.md");
         if let Ok(summary_content) = tokio::fs::read_to_string(&summary_path).await {
             let link = format!("- [v{v}](v{v}.md)\n");
-            let updated =
-                project_notes::replace_section(&summary_content, "Active Version", &link);
+            let updated = project_notes::replace_section(&summary_content, "Active Version", &link);
             let _ = tokio::fs::write(&summary_path, &updated).await;
         }
-
-        created = true;
     } else {
         if !version_path.exists() {
             return Err(internal_error(format!(
@@ -331,8 +324,6 @@ pub async fn update_version(
         tokio::fs::write(&version_path, &content)
             .await
             .map_err(|e| internal_error(format!("Failed to write version file: {e}")))?;
-
-        created = false;
     }
 
     // Re-index
@@ -355,4 +346,3 @@ pub async fn update_version(
         file_path: version_path.to_string_lossy().to_string(),
     })
 }
-
